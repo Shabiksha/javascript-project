@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ChatWave - Private Chat</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Login and Signup -->
+    <div class="auth-container" id="authContainer">
+
+        <div class="logo">💬</div>
+
+        <h1>ChatWave</h1>
+
+        <p>Private conversations, instant connections.</p>
+
+        <h2 id="authTitle">Login</h2>
+
+        <form id="authForm">
+
+            <input type="text"
+                   id="username"
+                   placeholder="Your name"
+                   maxlength="30"
+                   hidden>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Email address"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Password"
+                   minlength="6"
+                   required>
+
+            <button type="submit" id="authButton">
+                Login
+            </button>
+
+        </form>
+
+        <p id="errorMessage"></p>
+
+        <p class="switch-text">
+            <span id="switchText">
+                Don't have an account?
+            </span>
+
+            <a href="#" id="switchMode">Sign up</a>
+        </p>
+
+    </div>
+
+    <!-- Main Chat Application -->
+    <div class="chat-app" id="chatApp">
+
+        <!-- User Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+
+                <div>
+                    <h2>ChatWave</h2>
+                    <p id="currentUser"></p>
+                </div>
+
+                <button id="logoutBtn">Logout</button>
+
+            </div>
+
+            <div class="search-container">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search users...">
+
+            </div>
+
+            <h3>People</h3>
+
+            <div id="userList" class="user-list">
+
+                <p class="empty-text">
+                    Loading users...
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- Private Chat Area -->
+        <main class="chat-area">
+
+            <div id="welcomeScreen" class="welcome-screen">
+
+                <div class="welcome-icon">💬</div>
+
+                <h1>Welcome to ChatWave</h1>
+
+                <p>
+                    Select a person to start a private
+                    conversation.
+                </p>
+
+            </div>
+
+            <div id="activeChat" class="active-chat">
+
+                <header class="chat-header">
+
+                    <div class="avatar" id="chatAvatar">
+                        A
+                    </div>
+
+                    <div>
+                        <h2 id="chatName"></h2>
+                        <span>Private conversation</span>
+                    </div>
+
+                </header>
+
+                <div id="messages"
+                     class="messages-container">
+
+                </div>
+
+                <form id="messageForm"
+                      class="message-form">
+
+                    <input type="text"
+                           id="messageInput"
+                           placeholder="Type a message..."
+                           maxlength="1000"
+                           autocomplete="off"
+                           required>
+
+                    <button type="submit">
+                        Send
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
